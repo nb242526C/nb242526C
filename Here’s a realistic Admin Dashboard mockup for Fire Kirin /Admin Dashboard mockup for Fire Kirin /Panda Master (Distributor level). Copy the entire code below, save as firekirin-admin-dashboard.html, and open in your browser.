@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire Kirin Admin Dashboard</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0a0a0a; color: #e0e0e0; display: flex; min-height: 100vh;
+    }
+    .sidebar {
+      width: 240px; background: #001133; padding: 20px 0; border-right: 1px solid #003366;
+    }
+    .logo {
+      text-align: center; padding: 20px; color: #ffd700; font-size: 22px; font-weight: bold;
+      border-bottom: 1px solid #003366;
+    }
+    .menu {
+      list-style: none; padding: 10px 0;
+    }
+    .menu li {
+      padding: 14px 25px; cursor: pointer; transition: 0.3s;
+    }
+    .menu li:hover, .menu li.active {
+      background: #003399; color: #fff;
+    }
+    .main {
+      flex: 1; padding: 20px; overflow-y: auto;
+    }
+    .topbar {
+      background: #001a4d; padding: 15px 25px; border-radius: 8px; margin-bottom: 25px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px;
+    }
+    .stat-card {
+      background: #001f66; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 80, 200, 0.3);
+    }
+    .stat-card h3 { font-size: 14px; color: #aaa; margin-bottom: 8px; }
+    .stat-card .value { font-size: 28px; font-weight: bold; color: #00ffaa; }
+    .section {
+      background: #001a4d; padding: 20px; border-radius: 12px; margin-bottom: 25px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 10px;
+    }
+    th, td {
+      padding: 12px; text-align: left; border-bottom: 1px solid #003366;
+    }
+    th { background: #002b80; color: #ffd700; }
+    .btn {
+      padding: 8px 16px; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer;
+    }
+    .btn-green { background: #00aa44; }
+    .status { padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+    .online { background: #00aa44; color: white; }
+    .offline { background: #cc0000; color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">🔥 FIRE KIRIN</div>
+    <ul class="menu">
+      <li class="active">📊 Dashboard</li>
+      <li>👥 Players</li>
+      <li>👤 Agents / Sub-Distributors</li>
+      <li>💰 Recharge & Redeem</li>
+      <li>🎮 Game Control</li>
+      <li>🏆 Jackpots</li>
+      <li>📋 Reports</li>
+      <li>📢 Announcements</li>
+      <li>⚙️ Settings</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h2>Distributor Dashboard</h2>
+      <div>
+        Welcome, <strong>Distributor_001</strong> | 
+        <span style="color:#00ffaa;">Online</span> 
+        <button class="btn" style="margin-left:15px;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Total Revenue (This Month)</h3>
+        <div class="value">$58,472</div>
+      </div>
+      <div class="stat-card">
+        <h3>Active Players</h3>
+        <div class="value">1,284</div>
+      </div>
+      <div class="stat-card">
+        <h3>Pending Redeems</h3>
+        <div class="value" style="color:#ffaa00;">$8,450</div>
+      </div>
+      <div class="stat-card">
+        <h3>Online Stores</h3>
+        <div class="value">47</div>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="section">
+      <h3>Recent Recharge & Redeem</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Account</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Just now</td>
+            <td>Player_3921</td>
+            <td>Recharge</td>
+            <td style="color:#00ffaa;">+$500</td>
+            <td><span class="status online">Success</span></td>
+          </tr>
+          <tr>
+            <td>2 mins ago</td>
+            <td>Store_Alpha</td>
+            <td>Redeem</td>
+            <td style="color:#ff6666;">-$1,200</td>
+            <td><span class="status online">Success</span></td>
+          </tr>
+          <tr>
+            <td>15 mins ago</td>
+            <td>SubDist_007</td>
+            <td>Recharge</td>
+            <td style="color:#00ffaa;">+$5,000</td>
+            <td><span class="status online">Success</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Game Control -->
+    <div class="section">
+      <h3>Game Control</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+        <div style="background:#002244; padding:15px; border-radius:8px;">
+          <strong>Fish Games</strong><br>
+          <span class="status online">18 Online</span>
+          <button class="btn btn-green" style="float:right;">Turn All ON</button>
+        </div>
+        <div style="background:#002244; padding:15px; border-radius:8px;">
+          <strong>Slot Games</strong><br>
+          <span class="status online">42 Online</span>
+          <button class="btn" style="float:right;">Manage</button>
+        </div>
+        <div style="background:#002244; padding:15px; border-radius:8px;">
+          <strong>Jackpots</strong><br>
+          Grand: <strong>$124,890</strong> | Minor: <strong>$8,450</strong>
+          <button class="btn" style="float:right;">Set Amount</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section">
+      <h3>Quick Actions</h3>
+      <button class="btn" style="margin:5px;">Create New Player Account</button>
+      <button class="btn" style="margin:5px;">Create Sub-Distributor</button>
+      <button class="btn" style="margin:5px;">Print Ticket</button>
+      <button class="btn" style="margin:5px; background:#aa4400;">Add Announcement</button>
+    </div>
+
+    <div style="text-align:center; color:#666; margin-top:30px; font-size:14px;">
+      Fire Kirin / Panda Master Admin Panel • Mockup for demonstration
+    </div>
+  </div>
+
+</body>
+</html>
